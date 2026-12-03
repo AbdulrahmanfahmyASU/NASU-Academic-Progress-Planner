@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Progress Planner</title>
+<style>
+:root{--navy:#203b68;--navy2:#14294d;--blue:#315b96;--ink:#243247;--muted:#64748b;--line:#d9e1ec;--bg:#f3f6fb;--white:#fff;--red:#c03935;--redbg:#fff0ef;--amber:#a7660a;--amberbg:#fff5df;--green:#26734d;--greenbg:#e7f4e9;--purple:#6652a3;--shadow:0 8px 24px rgba(25,48,82,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);line-height:1.45}
+.wrap{max-width:1400px;margin:auto;padding:24px}.masthead{background:linear-gradient(120deg,var(--navy2),var(--navy));color:#fff;border-radius:16px;padding:22px 26px;display:flex;align-items:center;gap:20px;box-shadow:var(--shadow)}
+.logo {
+    width: 150px;
+    height: 90px;
+    border: none;
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    flex-shrink: 0;
+    background: transparent;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
+}.brand{flex:1}.brand input{background:transparent;border:0;color:white;width:100%;font-size:17px;font-weight:700;padding:3px 0;outline:none}.brand input::placeholder{color:#d5dfef}.brand h1{margin:5px 0 0;font-size:clamp(22px,3vw,30px);letter-spacing:.2px}.brand p{margin:3px 0 0;color:#d7e2f2;font-size:13px}
+.logo-actions{display:flex;gap:8px;flex-wrap:wrap}.logo-actions label,.btn{border:1px solid #cbd5e1;background:#fff;color:var(--navy);padding:9px 12px;border-radius:9px;font-weight:650;font-size:12px;cursor:pointer}.logo-actions label{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;margin-top:18px;box-shadow:var(--shadow)}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;color:var(--navy);font-size:18px}.section-title small{font-size:11px;color:var(--muted);font-weight:500}
+.form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;font-weight:700;color:#53647b}.field input,.field select{width:100%;border:1px solid #cfd8e5;border-radius:8px;padding:10px 10px;font:inherit;font-size:13px;color:var(--ink);background:#fff;min-width:0}.field input:focus{outline:2px solid #b8cbed;border-color:#6c91c4}
+.hint{font-size:11px;color:var(--muted);margin-top:8px}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.course{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff;min-width:0}.course-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.course-head strong{color:var(--navy);font-size:14px}.remove{border:0;background:#fff0ef;color:var(--red);border-radius:7px;padding:5px 8px;cursor:pointer;font-size:11px}.course-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.course-fields .field label{font-size:10px}.activity-head{display:flex;align-items:center;justify-content:space-between;margin:13px 0 7px;font-size:11px;font-weight:750;color:#50627b}.activity{display:grid;grid-template-columns:1.4fr .8fr .8fr 28px;gap:6px;margin:6px 0}.activity input{width:100%;min-width:0;padding:7px;border:1px solid #d5deea;border-radius:7px;font-size:11px}.activity button{border:0;background:#f3f5f9;color:#64748b;border-radius:6px;cursor:pointer}.add-activity{border:0;background:#edf3fb;color:var(--blue);font-weight:700;padding:7px 9px;border-radius:7px;font-size:11px;cursor:pointer}
+.course-result{margin-top:12px;padding:10px;border-radius:9px;background:#f5f8fc;font-size:11px;color:#43546c;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.course-result b{color:var(--navy)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.secondary{background:#edf3fb}.btn.danger{color:var(--red);border-color:#f1c5c3}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.metric{border:1px solid var(--line);border-radius:10px;background:#fff;padding:13px 10px;text-align:center;min-width:0}.metric .value{font-size:clamp(21px,2.6vw,29px);font-weight:800;color:var(--navy);line-height:1.15;overflow-wrap:anywhere}.metric .label{font-size:10px;color:var(--muted);margin-top:6px}.metric.alert .value{color:var(--red)}.metric.good .value{color:var(--green)}
+.alert-banner{border-left:5px solid var(--red);background:var(--redbg);padding:12px 15px;border-radius:8px;margin:15px 0;font-size:13px}.alert-banner.good{border-color:var(--green);background:var(--greenbg)}.alert-banner.caution{border-color:#d69a2d;background:var(--amberbg)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:950px;font-size:11px}th{background:#dce6f4;color:#243a5c;text-align:center;padding:9px 7px;border:1px solid #c8d3e2}td{padding:8px 7px;border:1px solid #dce3ec;text-align:center}td:first-child,th:first-child{text-align:left}tbody tr:nth-child(even){background:#f8fafd}.status{font-weight:700;border-radius:5px;padding:4px 6px;display:inline-block}.s-good{background:#dcefdc;color:#27613d}.s-warn{background:#fff0ce;color:#87570a}.s-bad{background:#f8d9d6;color:#9c302c}.unreachable{color:var(--red);font-weight:800}.reachable{color:var(--green);font-weight:700}
+.notes{font-size:10px;color:#66758a;margin-top:8px}.action-list{padding-left:20px;margin:0}.action-list li{margin:9px 0;font-size:12px}.bylaw{background:#f5f7fb;border:1px solid var(--line);border-radius:10px;padding:13px 15px;font-size:11px}.bylaw ul{margin:6px 0 0;padding-left:18px}.bylaw li{margin:4px 0}.hidden{display:none!important}
+footer{text-align:center;color:#718096;font-size:10px;padding:20px 8px 8px}
+@media(max-width:900px){.form-grid{grid-template-columns:repeat(2,1fr)}.course-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.wrap{padding:12px}.masthead{padding:16px;align-items:flex-start;flex-wrap:wrap}.logo{width:60px;height:60px}.logo-actions{width:100%}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.course-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}}
+@media print{body{background:#fff}.wrap{max-width:none;padding:0}.masthead,.panel{box-shadow:none;break-inside:avoid}.no-print,.course-entry-panel,.student-panel{display:none!important}#report{display:block!important}.panel{margin-top:10px}.metrics{grid-template-columns:repeat(5,1fr)}.course-grid{display:none}footer{padding:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <div class="logo" id="logoBox"><img src="download copy 2.png" alt="University logo"></div>
+  <div class="brand">
+    <input id="universityName" value="National Ain Shams University | Faculty of Engineering" aria-label="University name">
+    <h1>Academic Progress Planner</h1>
+    <p>Personalized grade projection · Final-exam planning · Academic standing</p>
+  </div>
+  <div class="logo-actions no-print">
+    <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+</header>
+
+<section class="panel student-panel">
+  <h2 class="section-title">Student information <small>Enter the details for this progress report</small></h2>
+  <div class="form-grid">
+    <div class="field"><label>Student name</label><input id="studentName" placeholder="Full name"></div>
+    <div class="field"><label>Student code / ID</label><input id="studentCode" placeholder="Student ID"></div>
+    <div class="field"><label>Semester / checkpoint</label><input id="semester" placeholder="e.g. Fall 2026 · Midterm"></div>
+    <div class="field"><label>Report date</label><input id="reportDate" type="date"></div>
+    <div class="field"><label>Previous cumulative GPA (optional)</label><input id="priorGpa" type="number" min="0" max="4" step=".01" placeholder="e.g. 2.45"></div>
+    <div class="field"><label>Previously completed credit hours</label><input id="priorCH" type="number" min="0" step=".5" value="0"></div>
+    <div class="field"><label>Warnings already received</label><input id="warnings" type="number" min="0" step="1" value="0"></div>
+    <div class="field"><label>Minimum semester credit hours</label><input id="minCH" type="number" min="0" step=".5" value="12"></div>
+  </div>
+  <div class="hint">If this is the student's first semester, leave previous GPA blank and set previously completed credit hours to 0. If previous credit hours are entered, provide the previous cumulative GPA as well.</div>
+</section>
+
+<section class="panel course-entry-panel">
+  <h2 class="section-title">Course grades <small>Up to 8 courses · Add activities such as quizzes, assignments and participation</small></h2>
+  <div id="courses" class="course-grid"></div>
+  <div class="toolbar no-print">
+    <button class="btn secondary" id="addCourse">＋ Add course</button>
+    <button class="btn primary" id="calculate">Calculate academic report</button>
+    <button class="btn danger" id="reset">Clear all data</button>
+  </div>
+  <p class="hint">For each course, enter the course maximum, final-exam maximum, midterm earned/maximum, and each activity's earned/maximum marks. The course maximum should equal the sum of its assessment maxima.</p>
+</section>
+
+<div id="report" class="hidden">
+  <div id="headlineAlert" class="alert-banner"></div>
+  <section class="panel">
+    <h2 class="section-title">Academic overview <small id="reportSubtitle"></small></h2>
+    <div class="report-identity" style="display:flex;gap:18px;flex-wrap:wrap;padding:0 0 13px;margin-bottom:13px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)"><span><b id="outStudent">Student</b></span><span id="outStudentCode">Student code: Not entered</span><span id="outSemester">Academic checkpoint</span><span id="outDate"></span></div>
+    <div class="metrics">
+      <div class="metric" id="metricGpa"><div class="value" id="outGpa">—</div><div class="label">Projected cumulative GPA<br>(including previous record, if entered)</div></div>
+      <div class="metric"><div class="value" id="outWarnings">0</div><div class="label">Warnings so far</div></div>
+      <div class="metric" id="metricPotential"><div class="value" id="outPotential">0</div><div class="label">Potential warnings<br>this semester</div></div>
+      <div class="metric"><div class="value" id="outCH">0</div><div class="label">Registered credit hours</div></div>
+      <div class="metric"><div class="value" id="outLoad">—</div><div class="label">Estimated next-semester load<br>(editable policy estimate)</div></div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2 class="section-title">Course-by-course analysis <small>Final marks needed to reach each grade threshold</small></h2>
+    <div class="table-wrap"><table id="resultsTable">
+      <thead><tr>
+        <th rowspan="2">Course</th><th rowspan="2">Midterm</th><th rowspan="2">Activities</th><th rowspan="2">Current earned</th><th rowspan="2">Projected grade</th><th rowspan="2">GPA points</th><th rowspan="2">Status</th><th colspan="5">Final-exam mark needed to achieve…</th>
+      </tr><tr><th>Pass</th><th>C</th><th>B</th><th>A</th><th>Max possible</th></tr></thead><tbody></tbody>
+    </table></div>
+    <p class="notes">Projection assumes the student's current average across midterm and entered activities is maintained in the final exam. Required final marks are calculated from the actual marks already earned. Pass requires both the overall pass threshold and the minimum final-exam percentage. ✕ means the target is not reachable even with full final-exam marks.</p>
+  </section>
+  <section class="panel">
+    <h2 class="section-title">Recommended action plan</h2>
+    <ol id="actions" class="action-list"></ol>
+  </section>
+  <section class="panel">
+    <h2 class="section-title">Academic standing & policy reminders</h2>
+    <div class="bylaw">
+      <strong>Current calculation settings</strong>
+      <ul>
+        <li>Overall course pass threshold: 60% (editable in the grade settings below).</li>
+        <li>Minimum final-exam mark: 40% of the final exam maximum.</li>
+        <li>Grade bands and GPA points follow the default scale shown below; institutions should verify and adjust them to their official bylaws.</li>
+        <li>A potential academic warning is flagged if projected cumulative GPA is below 2.0 or registered semester credit hours are below the stated minimum.</li>
+        <li>All projections are estimates based on student-entered marks. Official grades and GPA are determined by the university's student information system.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="panel no-print">
+    <h2 class="section-title">Grading rules <small>Default example based on the reference report; adjust to local bylaws</small></h2>
+    <div class="form-grid">
+      <div class="field"><label>Overall pass threshold (%)</label><input id="passPct" type="number" min="0" max="100" value="60"></div>
+      <div class="field"><label>Minimum final exam (%)</label><input id="finalMinPct" type="number" min="0" max="100" value="40"></div>
+      <div class="field"><label>Academic warning GPA line</label><input id="warningGpa" type="number" min="0" max="4" step=".1" value="2"></div>
+      <div class="field"><label>Next-semester standard load (CH)</label><input id="standardLoad" type="number" min="0" step=".5" value="18"></div>
+    </div>
+    <p class="hint">Default grade thresholds: A 90 (4.0), A− 85 (3.7), B+ 83 (3.3), B 80 (3.0), B− 75 (2.7), C+ 73 (2.3), C 70 (2.0), C− 67 (1.7), D+ 63 (1.3), D 60 (1.0), F below 60 (0.0). Edit the source code to customize the grade scale itself.</p>
+    <button class="btn primary" onclick="calculateReport()">Recalculate with these rules</button>
+  </section>
+  <footer id="footnote">Prepared as an indicative academic planning tool. Please confirm all rules with the relevant university regulations.</footer>
+</div>
+<footer class="no-print">Academic Progress Planner · Runs locally in your browser · Student data is not uploaded or stored by this page</footer>
+</div>
+<script>
+const MAX_COURSES=8;
+const SCALE=[
+ {grade:"A",min:93,gpa:4.0},{grade:"A-",min:89,gpa:3.7},{grade:"B+",min:84,gpa:3.3},
+ {grade:"B",min:80,gpa:3.0},{grade:"B-",min:76,gpa:2.7},{grade:"C+",min:73,gpa:2.3},
+ {grade:"C",min:70,gpa:2.0},{grade:"C-",min:67,gpa:1.7},{grade:"D+",min:64,gpa:1.3},
+ {grade:"D",min:60,gpa:1.0},{grade:"F",min:0,gpa:0}
+];
+let courseCount=0;
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,Number($(id)?.value)||0);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function addCourse(data={}){
+ if(document.querySelectorAll(".course").length>=MAX_COURSES)return;
+ const n=++courseCount, el=document.createElement("article");el.className="course";el.dataset.course=n;
+ el.innerHTML=`<div class="course-head"><strong>Course ${n}</strong><button class="remove no-print" type="button" onclick="removeCourse(${n})">Remove</button></div>
+ <div class="course-fields">
+ <div class="field"><label>Course name</label><input class="c-name" placeholder="e.g. Mathematics I" value="${esc(data.name||"")}"></div>
+ <div class="field"><label>Course code</label><input class="c-code" placeholder="e.g. BSC111" value="${esc(data.code||"")}"></div>
+ <div class="field"><label>Credit hours</label><input class="c-ch" type="number" min="0" step=".5" value="${data.ch??3}"></div>
+ <div class="field"><label>Course maximum grade</label><input class="c-total" type="number" min="1" value="${data.total??100}"></div>
+ <div class="field"><label>Final exam maximum</label><input class="c-final" type="number" min="0" value="${data.final??50}"></div>
+ <div class="field"><label>Midterm earned / maximum</label><div style="display:flex;gap:5px"><input class="c-mid" type="number" min="0" placeholder="Earned" value="${data.mid??""}"><input class="c-midmax" type="number" min="0" placeholder="Max" value="${data.midmax??20}"></div></div>
+ </div>
+ <div class="activity-head"><span>Activities / practical / quizzes</span><button class="add-activity no-print" type="button" onclick="addActivity(${n})">＋ Add activity</button></div>
+ <div class="activities"></div>
+ <div class="course-result"><span>Activity marks: <b class="activity-total">0 / 0</b></span><span>Assessment maximum check: <b class="max-check">—</b></span></div>`;
+ $("courses").appendChild(el);
+ (data.activities||[{name:"Activities",earned:"",max:30}]).forEach(a=>addActivity(n,a));
+}
+function addActivity(n,a={}){
+ const host=document.querySelector(`[data-course="${n}"] .activities`);if(!host)return;
+ const row=document.createElement("div");row.className="activity";
+ row.innerHTML=`<input class="a-name" placeholder="e.g. Quiz 1" value="${esc(a.name||"")}"><input class="a-earned" type="number" min="0" placeholder="Earned" value="${a.earned??""}"><input class="a-max" type="number" min="0" placeholder="Maximum" value="${a.max??""}"><button type="button" title="Remove activity" onclick="this.parentElement.remove();updateCoursePreview(${n})">×</button>`;
+ host.appendChild(row);row.querySelectorAll("input").forEach(x=>x.addEventListener("input",()=>updateCoursePreview(n)));updateCoursePreview(n);
+}
+function removeCourse(n){document.querySelector(`[data-course="${n}"]`)?.remove();renumberCourses();}
+function renumberCourses(){document.querySelectorAll(".course").forEach((c,i)=>c.querySelector(".course-head strong").textContent=`Course ${i+1}`);}
+function getCourse(el){
+ const activities=[...el.querySelectorAll(".activity")].map(r=>({name:r.querySelector(".a-name").value,earned:Number(r.querySelector(".a-earned").value)||0,max:Number(r.querySelector(".a-max").value)||0}));
+ return {name:el.querySelector(".c-name").value.trim()||"Untitled course",code:el.querySelector(".c-code").value.trim(),ch:Number(el.querySelector(".c-ch").value)||0,total:Number(el.querySelector(".c-total").value)||0,finalMax:Number(el.querySelector(".c-final").value)||0,mid:Number(el.querySelector(".c-mid").value)||0,midMax:Number(el.querySelector(".c-midmax").value)||0,activities,actEarn:activities.reduce((s,a)=>s+a.earned,0),actMax:activities.reduce((s,a)=>s+a.max,0)};
+}
+function updateCoursePreview(n){
+ const el=document.querySelector(`[data-course="${n}"]`);if(!el)return;const c=getCourse(el);
+ el.querySelector(".activity-total").textContent=`${c.actEarn} / ${c.actMax}`;
+ const sum=c.finalMax+c.midMax+c.actMax,ok=Math.abs(sum-c.total)<.01;
+ el.querySelector(".max-check").textContent=`${sum} / ${c.total} ${ok?"✓":"(check)"}`;
+ el.querySelector(".max-check").style.color=ok?"#26734d":"#b45309";
+}
+function gradeAt(pct){return SCALE.find(x=>pct>=x.min)||SCALE[SCALE.length-1];}
+function fmt(x,d=1){return Number.isFinite(x)?x.toFixed(d):"—";}
+function needed(c,targetPct){
+ const required=Math.max(0,targetPct/100*c.total-c.mid-c.actEarn,(num("finalMinPct")/100)*c.finalMax);
+ if(required>c.finalMax+1e-8)return "✕";
+ return `${fmt(Math.min(required,c.finalMax),1)} / ${fmt(c.finalMax,1)}`;
+}
+function calculateReport(){
+ const els=[...document.querySelectorAll(".course")];
+ if(!els.length){alert("Add at least one course first.");return;}
+ const courses=els.map(getCourse);
+ const errors=[];
+ courses.forEach((c,i)=>{
+   const label=c.code||c.name||`Course ${i+1}`;
+   const assessmentMax=c.midMax+c.actMax+c.finalMax;
+   if(c.total<=0)errors.push(`${label}: course maximum must be greater than zero.`);
+   if(c.finalMax<=0)errors.push(`${label}: final-exam maximum must be greater than zero.`);
+   if(Math.abs(assessmentMax-c.total)>.01)errors.push(`${label}: assessment maxima total ${fmt(assessmentMax,1)}, but course maximum is ${fmt(c.total,1)}.`);
+   if(c.midMax<0||c.mid<0||c.mid>c.midMax)errors.push(`${label}: midterm earned marks must be between 0 and the midterm maximum.`);
+   if(c.actMax<0||c.actEarn<0||c.actEarn>c.actMax+1e-8)errors.push(`${label}: activity earned marks exceed the activities maximum.`);
+   c.activities.forEach((a,j)=>{if(a.max<0||a.earned<0||a.earned>a.max+1e-8)errors.push(`${label}: activity ${j+1} earned marks exceed its maximum.`);});
+   if(c.ch<0)errors.push(`${label}: credit hours cannot be negative.`);
+ });
+ const priorCH=Number($("priorCH").value)||0;
+ const priorGpaRaw=$("priorGpa").value.trim();
+ const priorGpa=priorGpaRaw===""?null:Number(priorGpaRaw);
+ if(priorCH<0)errors.push("Previously completed credit hours cannot be negative.");
+ if(priorCH>0 && priorGpa===null)errors.push("Enter the previous cumulative GPA when previously completed credit hours are greater than zero.");
+ if(priorGpa!==null&&(priorGpa<0||priorGpa>4))errors.push("Previous cumulative GPA must be between 0 and 4.");
+ const passPct=Number($("passPct").value),finalMin=Number($("finalMinPct").value),warningLine=Number($("warningGpa").value);
+ if(!Number.isFinite(passPct)||passPct<0||passPct>100)errors.push("Overall pass threshold must be between 0 and 100%.");
+ if(!Number.isFinite(finalMin)||finalMin<0||finalMin>100)errors.push("Minimum final-exam mark must be between 0 and 100%.");
+ if(!Number.isFinite(warningLine)||warningLine<0||warningLine>4)errors.push("Academic warning GPA line must be between 0 and 4.");
+ if(errors.length){alert("Please correct the following before calculating:\n\n"+errors.join("\n"));return;}
+ const tbody=$("resultsTable").querySelector("tbody");tbody.innerHTML="";
+ let totalCH=0,semQuality=0,semCH=0,atRisk=[],strong=[];
+ courses.forEach(c=>{
+   const preMax=c.midMax+c.actMax,preEarn=c.mid+c.actEarn;
+   const finalRate=preMax>0?preEarn/preMax:0;
+   const projectedTotal=preEarn+Math.max(0,Math.min(1,finalRate))*c.finalMax;
+   const projectedPct=c.total>0?projectedTotal/c.total*100:0;
+   const g=gradeAt(projectedPct);
+   const requiredPass=needed(c,passPct);
+   const status=projectedPct<passPct?"At risk – failing":projectedPct<70?"Needs effort":projectedPct<85?"On track":"Strong";
+   if(status.startsWith("At risk"))atRisk.push(c);
+   if(status==="Strong")strong.push(c);
+   totalCH+=c.ch;semQuality+=g.gpa*c.ch;semCH+=c.ch;
+   const row=document.createElement("tr");
+   const midText=`${fmt(c.mid,1)}/${fmt(c.midMax,1)}`,actText=`${fmt(c.actEarn,1)}/${fmt(c.actMax,1)}`;
+   const statusClass=projectedPct<passPct?"s-bad":projectedPct<70?"s-warn":projectedPct>=85?"s-good":"";
+   const reqC=needed(c,70),reqB=needed(c,80),reqA=needed(c,90);
+   row.innerHTML=`<td><b>${esc(c.code)}</b>${c.code?" · ":""}${esc(c.name)}<br><span style="color:#718096">${fmt(c.ch,1)} CH</span></td>
+   <td>${midText}</td><td>${actText}</td><td>${fmt(preEarn,1)}/${fmt(preMax,1)}</td>
+   <td><b>${g.grade}</b><br>${fmt(projectedPct,1)}%</td><td>${fmt(g.gpa,1)}</td>
+   <td><span class="status ${statusClass}">${status}</span></td>
+   <td class="${requiredPass==="✕"?"unreachable":"reachable"}">${requiredPass}</td>
+   <td class="${reqC==="✕"?"unreachable":"reachable"}">${reqC}</td>
+   <td class="${reqB==="✕"?"unreachable":"reachable"}">${reqB}</td>
+   <td class="${reqA==="✕"?"unreachable":"reachable"}">${reqA}</td>
+   <td>${fmt(c.finalMax,1)}</td>`;
+   tbody.appendChild(row);
+ });
+ const semGpa=semCH?semQuality/semCH:0;
+ const cgpa=(priorCH+semCH)>0?(((priorGpa||0)*priorCH)+semQuality)/(priorCH+semCH):semGpa;
+ const minCH=num("minCH"),projectedWarning=(cgpa<warningLine)||(totalCH<minCH);
+ const warnings=num("warnings"),potential=projectedWarning?1:0;
+ $("outGpa").textContent=fmt(cgpa,2);$("outWarnings").textContent=warnings;$("outPotential").textContent=potential;
+ $("outCH").textContent=fmt(totalCH,1);$("outLoad").textContent=cgpa<warningLine?"Review with advisor":`${fmt(num("standardLoad"),0)} CH*`;
+ $("metricGpa").className="metric "+(cgpa<warningLine?"alert":"good");
+ $("metricPotential").className="metric "+(potential?"alert":"good");
+ $("reportSubtitle").textContent=`${$("semester").value||"Academic checkpoint"} · ${courses.length} course(s)`;
+ $("outStudent").textContent=$("studentName").value.trim()||"Student name not entered";
+ $("outStudentCode").textContent=`Student code: ${$("studentCode").value.trim()||"Not entered"}`;
+ $("outSemester").textContent=$("semester").value.trim()||"Academic checkpoint";
+ $("outDate").textContent=$("reportDate").value||new Date().toLocaleDateString();
+ const name=$("studentName").value.trim()||"Student",alertBox=$("headlineAlert");
+ if(projectedWarning){
+   alertBox.className="alert-banner";
+   alertBox.innerHTML=`<b>Action needed, ${esc(name)}.</b> Your projected cumulative GPA is <b>${fmt(cgpa,2)}</b>${cgpa<warningLine?` — below the ${warningLine.toFixed(1)} warning line`:""}${totalCH<minCH?`, and your registered load (${fmt(totalCH,1)} CH) is below the ${minCH} CH minimum`:""}. Review the action plan and contact your academic advisor.`;
+ }else{
+   alertBox.className="alert-banner good";
+   alertBox.innerHTML=`<b>Keep up the good work, ${esc(name)}.</b> Your projected cumulative GPA is <b>${fmt(cgpa,2)}</b>, above the current warning line. Continue preparing for the final exams.`;
+ }
+ const actions=[];
+ if(atRisk.length)actions.push(`<b>Prioritize courses at risk:</b> ${atRisk.map(c=>esc(c.code||c.name)).join(", ")}. Review the required final marks in the table, contact instructors, and attend tutorials or office hours.`);
+ const unreachable=courses.filter(c=>needed(c,passPct)==="✕");
+ if(unreachable.length)actions.push(`<b>Review courses with an unreachable pass target:</b> ${unreachable.map(c=>esc(c.code||c.name)).join(", ")}. Even a full final-exam mark may not meet the overall pass requirement and final-exam minimum. Discuss available academic options with your advisor.`);
+ const tight=courses.filter(c=>needed(c,80)!=="✕" && Number(needed(c,80).split("/")[0])/Math.max(c.finalMax,1)>.8);
+ if(tight.length)actions.push(`<b>Set realistic grade targets:</b> ${tight.map(c=>esc(c.code||c.name)).join(", ")} need more than 80% of the final-exam marks to reach B. Allocate revision time accordingly.`);
+ if(strong.length)actions.push(`<b>Maintain strong performance:</b> protect your current progress in ${strong.map(c=>esc(c.code||c.name)).join(", ")} while giving additional time to weaker courses.`);
+ if(projectedWarning)actions.push(`<b>Address your academic standing:</b> the current projection indicates a potential warning. Meet your academic advisor before making course-registration or withdrawal decisions.`);
+ if(totalCH<minCH)actions.push(`<b>Check your credit-hour load:</b> ${fmt(totalCH,1)} CH is below the entered minimum of ${minCH} CH. Confirm the applicable rules with the registrar.`);
+ if(!actions.length)actions.push(`<b>Stay consistent:</b> maintain your current study routine, monitor each course's required final mark, and verify all assessment records before the final examinations.`);
+ actions.push(`<b>Recalculate regularly:</b> update the marks as new quizzes, assignments, practical assessments, or coursework results become available.`);
+ $("actions").innerHTML=actions.map(x=>`<li>${x}</li>`).join("");
+ $("footnote").textContent=`${$("universityName").value||"University"} · ${name} · Student code: ${$("studentCode").value||"Not entered"} · Generated ${new Date().toLocaleDateString()}. Estimates only; official grades and GPA are those published by the university.`;
+ $("report").classList.remove("hidden");
+ $("report").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("addCourse").addEventListener("click",()=>{if(document.querySelectorAll(".course").length>=MAX_COURSES){alert("The maximum is 8 courses.");return;}addCourse();});
+$("calculate").addEventListener("click",calculateReport);
+$("reset").addEventListener("click",()=>{if(!confirm("Clear all course and student information?"))return;$("courses").innerHTML="";courseCount=0;addCourse();$("report").classList.add("hidden");});
+$("reportDate").value=new Date().toISOString().slice(0,10);
+addCourse();
+</script>
+</body>
+</html>
